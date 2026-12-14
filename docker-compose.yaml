@@ -1,0 +1,20 @@
+services:
+  mc:
+    build:
+      context: ./docker
+      dockerfile: ./Dockerfile.minecraft-server
+    image: minecraft-server-image
+    container_name: minecraft-server
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"          # 必须，表示同意用户协议
+      TYPE: "PAPER"         # 服务端类型：VANILLA=原版, PAPER=Paper
+      VERSION: "26.1.2"   # 服务器版本，按需改
+      MEMORY: "4G"          # 分配内存，按机器调
+      ONLINE_MODE: "FALSE"  # 正版验证：TRUE 正版服，FALSE 离线服
+    env_file:
+      - ./env
+    volumes:
+      - ./data:/data        # 存档、配置、插件都存这里，重启不丢
+    restart: unless-stopped # 崩了自动重启

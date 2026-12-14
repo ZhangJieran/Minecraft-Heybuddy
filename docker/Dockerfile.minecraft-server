@@ -1,0 +1,2 @@
+FROM itzg/minecraft-server
+WORKDIR /HeyBuddy

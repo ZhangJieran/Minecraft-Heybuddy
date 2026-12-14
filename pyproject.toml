@@ -1,0 +1,28 @@
+[project]
+name = "heybuddy"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ZhangJieran", email = "3456377465@qq.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "langchain>=1.6.0",
+    "langgraph>=1.3.3",
+    "langchain-openai>=1.0.0",
+    "langchain-deepseek>=1.0.0",
+    "websockets>=14.0",
+    "dotenv>=0.9.9",
+]
+
+[project.scripts]
+heybuddy = "heybuddy:main"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"
